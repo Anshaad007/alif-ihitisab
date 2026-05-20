@@ -1,0 +1,479 @@
+/* =============================================
+   Dashboard.module.css — Dashboard Styles
+   ============================================= */
+
+.dashboard {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.6s var(--ease-out);
+}
+
+/* Header Section */
+.dashboardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(254, 252, 250, 0.9) 100%);
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(212, 168, 48, 0.15);
+  box-shadow:
+    0 8px 32px rgba(44, 26, 5, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.welcomeSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.welcomeSection .avatar {
+  border: 3px solid var(--gold-400);
+  box-shadow: 0 4px 16px rgba(212, 168, 48, 0.3);
+}
+
+.welcomeText h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--brown-800);
+  background: linear-gradient(135deg, var(--brown-800), var(--tan-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcomeText p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--brown-600);
+  line-height: 1.6;
+}
+
+.viewToggle {
+  display: flex;
+  gap: 8px;
+  background: var(--cream-100);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+}
+
+/* Quick Stats Section */
+.quickStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.statCard {
+  padding: 24px;
+  transition: all 0.3s var(--ease-out);
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+}
+
+.statContent {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.statInfo h3 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brown-700);
+}
+
+.statValue {
+  margin: 0 0 12px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brown-800);
+  line-height: 1;
+}
+
+/* Streak Specific Styles */
+.streakInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.streakIcon {
+  font-size: 2.5rem;
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+.streakDetails h3 {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brown-700);
+}
+
+.streakSubtext {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--brown-500);
+}
+
+/* Completion Bar */
+.completionBar {
+  width: 100%;
+  height: 8px;
+  background: var(--cream-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.completionFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--forest-500), var(--forest-600));
+  border-radius: var(--radius-full);
+  transition: width 0.8s var(--ease-out);
+}
+
+/* Achievements Section */
+.achievementsCard {
+  margin-bottom: 32px;
+  padding: 24px;
+}
+
+.achievementsCard h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--brown-800);
+}
+
+.achievementsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.achievementAlert {
+  border-left: 4px solid var(--gold-400);
+}
+
+.achievementContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.achievementIcon {
+  font-size: 1.5rem;
+}
+
+.achievementContent strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--brown-700);
+}
+
+.achievementContent p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--brown-600);
+}
+
+/* Category Performance Section */
+.categoriesCard {
+  margin-bottom: 32px;
+  padding: 24px;
+}
+
+.categoriesCard h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--brown-800);
+}
+
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.categoryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(254, 252, 250, 0.6) 100%);
+  border: 1px solid var(--cream-200);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+}
+
+.categoryItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(44, 26, 5, 0.1);
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.categoryIcon {
+  font-size: 1.25rem;
+}
+
+.categoryName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brown-700);
+}
+
+.categoryStats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.categoryDetails {
+  text-align: right;
+}
+
+.categoryPercentage {
+  margin: 0 0 2px 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--brown-800);
+}
+
+.categoryRatio {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--brown-500);
+}
+
+/* Today's Progress Section */
+.todayCard {
+  margin-bottom: 32px;
+  padding: 24px;
+}
+
+.todayCard h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--brown-800);
+}
+
+.todayContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.todayStats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.todayProgress {
+  flex: 1;
+  height: 12px;
+  background: var(--cream-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.todayProgressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-400), var(--gold-500));
+  border-radius: var(--radius-full);
+  transition: width 0.8s var(--ease-out);
+  position: relative;
+}
+
+.todayProgressBar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+.perfectDayAlert {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+  }
+  
+  .dashboardHeader {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .welcomeSection {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .welcomeText h1 {
+    font-size: 1.5rem;
+  }
+  
+  .quickStats {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .statCard {
+    padding: 20px;
+  }
+  
+  .statContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .categoryGrid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  
+  .categoryStats {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .categoryDetails {
+    text-align: center;
+  }
+  
+  .todayStats {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 12px;
+  }
+  
+  .dashboardHeader {
+    padding: 16px;
+  }
+  
+  .welcomeText h1 {
+    font-size: 1.25rem;
+  }
+  
+  .welcomeText p {
+    font-size: 0.875rem;
+  }
+  
+  .statCard {
+    padding: 16px;
+  }
+  
+  .statValue {
+    font-size: 1.5rem;
+  }
+  
+  .categoryGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .viewToggle {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dashboardHeader {
+    background: linear-gradient(135deg, 
+      rgba(45, 45, 45, 0.95) 0%,
+      rgba(64, 64, 64, 0.9) 100%);
+    border-color: rgba(212, 168, 48, 0.3);
+  }
+  
+  .welcomeText h1 {
+    background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .welcomeText p {
+    color: var(--text-secondary);
+  }
+  
+  .categoryItem {
+    background: linear-gradient(135deg, 
+      rgba(64, 64, 64, 0.8) 0%,
+      rgba(45, 45, 45, 0.6) 100%);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .categoryName {
+    color: var(--text-secondary);
+  }
+  
+  .categoryPercentage {
+    color: var(--text-primary);
+  }
+}

@@ -1,0 +1,753 @@
+/* =============================================
+   Header CSS - Enhanced Islamic Design
+   ============================================= */
+
+.header {
+  background: linear-gradient(140deg,
+    rgba(15, 7, 1, 0.98) 0%,
+    rgba(26, 15, 3, 0.96) 10%,
+    rgba(44, 26, 5, 0.94) 20%,
+    rgba(78, 47, 14, 0.92) 35%,
+    rgba(107, 69, 32, 0.94) 50%,
+    rgba(139, 96, 53, 0.96) 70%,
+    rgba(166, 124, 82, 0.98) 85%,
+    rgba(196, 164, 132, 1) 100%);
+  border-radius: 24px;
+  padding: 20px 24px 18px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 4px 16px rgba(44, 26, 5, 0.2),
+    0 8px 32px rgba(44, 26, 5, 0.3),
+    0 16px 64px rgba(44, 26, 5, 0.4),
+    0 32px 96px rgba(44, 26, 5, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(212, 168, 48, 0.2);
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  backdrop-filter: blur(30px) saturate(1.3);
+  border: 2px solid rgba(212, 168, 48, 0.3);
+}
+
+@media (hover: hover) {
+  .header:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow:
+      0 20px 80px rgba(44, 26, 5, 0.6),
+      0 40px 160px rgba(44, 26, 5, 0.4),
+      inset 0 2px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+    border-color: rgba(212, 168, 48, 0.4);
+  }
+}
+
+/* Enhanced Islamic geometric patterns */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(212, 168, 48, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(212, 168, 48, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(240, 208, 128, 0.1) 0%, transparent 70%),
+    conic-gradient(from 45deg at 25% 25%, rgba(212, 168, 48, 0.05) 0deg, transparent 90deg, rgba(212, 168, 48, 0.05) 180deg, transparent 270deg, rgba(212, 168, 48, 0.05) 360deg);
+  pointer-events: none;
+  animation: geometricShift 25s ease-in-out infinite;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, transparent 48%, rgba(212, 168, 48, 0.03) 49%, rgba(212, 168, 48, 0.03) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(240, 208, 128, 0.02) 49%, rgba(240, 208, 128, 0.02) 51%, transparent 52%);
+  background-size: 40px 40px, 40px 40px;
+  pointer-events: none;
+  opacity: 0.6;
+  animation: patternDrift 30s linear infinite;
+}
+
+@keyframes geometricShift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(15px, -8px) rotate(1deg) scale(1.02); }
+  50% { transform: translate(-8px, 15px) rotate(-1deg) scale(0.98); }
+  75% { transform: translate(8px, 8px) rotate(0.5deg) scale(1.01); }
+}
+
+@keyframes patternDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(40px, 40px); }
+}
+
+/* Decorative geometric rings with animation */
+.decorRing {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1.5px solid rgba(212, 168, 48, 0.2);
+  border-radius: 50%;
+  top: -70px;
+  right: -50px;
+  animation: ringFloat 8s ease-in-out infinite;
+}
+
+.decorRing::before {
+  content: '';
+  position: absolute;
+  inset: 25px;
+  border: 1px solid rgba(212, 168, 48, 0.15);
+  border-radius: 50%;
+  animation: ringFloat 8s ease-in-out infinite reverse;
+}
+
+.decorRing::after {
+  content: '';
+  position: absolute;
+  inset: 45px;
+  border: 0.5px solid rgba(240, 208, 128, 0.1);
+  border-radius: 50%;
+  animation: ringFloat 8s ease-in-out infinite 2s;
+}
+
+@keyframes ringFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5px, -5px) scale(1.05); }
+}
+
+.headerInner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.bismillah {
+  font-family: 'Amiri', 'Lateef', serif;
+  font-size: 20px;
+  color: rgba(240, 208, 128, 0.95);
+  margin-bottom: 10px;
+  direction: rtl;
+  letter-spacing: 3px;
+  text-shadow: 
+    0 2px 8px rgba(44, 26, 5, 0.4),
+    0 0 20px rgba(212, 168, 48, 0.2);
+  animation: bismillahGlow 5s ease-in-out infinite;
+  position: relative;
+}
+
+.bismillah::before {
+  content: '۞';
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: rgba(212, 168, 48, 0.4);
+  animation: rotateSymbol 10s linear infinite;
+}
+
+.bismillah::after {
+  content: '۞';
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: rgba(212, 168, 48, 0.4);
+  animation: rotateSymbol 10s linear infinite reverse;
+}
+
+@keyframes bismillahGlow {
+  0%, 100% { 
+    text-shadow: 
+      0 2px 8px rgba(44, 26, 5, 0.4),
+      0 0 20px rgba(212, 168, 48, 0.2);
+  }
+  50% { 
+    text-shadow: 
+      0 2px 16px rgba(44, 26, 5, 0.5),
+      0 0 30px rgba(212, 168, 48, 0.4), 
+      0 0 40px rgba(212, 168, 48, 0.2);
+  }
+}
+
+@keyframes rotateSymbol {
+  0% { transform: translateY(-50%) rotate(0deg); }
+  100% { transform: translateY(-50%) rotate(360deg); }
+}
+
+/* Date Display */
+.dateDisplay {
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.gregorianDate {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 3px;
+  text-shadow: 0 1px 4px rgba(44, 26, 5, 0.3);
+}
+
+.hijriDate {
+  font-family: 'Amiri', serif;
+  font-size: 11px;
+  color: rgba(240, 208, 128, 0.85);
+  font-style: italic;
+  text-shadow: 0 1px 4px rgba(44, 26, 5, 0.4);
+}
+
+.progressSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.leftSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.studentBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.1) 30%,
+    rgba(255, 255, 255, 0.05) 70%,
+    rgba(212, 168, 48, 0.1) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 24px rgba(44, 26, 5, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.studentBadge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 168, 48, 0.15) 0%,
+    transparent 40%,
+    rgba(240, 208, 128, 0.08) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 50px;
+}
+
+@media (hover: hover) {
+  .studentBadge:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(44, 26, 5, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    border-color: rgba(212, 168, 48, 0.4);
+  }
+
+  .studentBadge:hover::before {
+    opacity: 1;
+  }
+}
+
+.studentName {
+  font-weight: 700;
+  color: rgba(240, 208, 128, 0.95);
+  text-shadow: 0 1px 4px rgba(44, 26, 5, 0.3);
+  position: relative;
+}
+
+.studentName::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 48, 0.6), transparent);
+  border-radius: 0.5px;
+}
+
+.noProfile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(
+    135deg,
+    rgba(155, 44, 44, 0.2) 0%,
+    rgba(155, 44, 44, 0.12) 50%,
+    rgba(212, 168, 48, 0.1) 100%
+  );
+  border: 2px solid rgba(155, 44, 44, 0.3);
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: rgba(255, 193, 193, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(155, 44, 44, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  animation: gentlePulse 3s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.noProfile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    45deg,
+    transparent 48%,
+    rgba(255, 255, 255, 0.1) 49%,
+    rgba(255, 255, 255, 0.1) 51%,
+    transparent 52%
+  );
+  background-size: 20px 20px;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.logoWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.compactToggle {
+  display: none;
+}
+
+.logoWrap::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(212, 168, 48, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: logoGlow 6s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.logoIcon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: 
+    drop-shadow(0 4px 16px rgba(44, 26, 5, 0.4))
+    drop-shadow(0 0 20px rgba(212, 168, 48, 0.1));
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+  border-radius: 50%;
+  padding: 6px;
+  background: radial-gradient(circle, rgba(212, 168, 48, 0.1) 0%, transparent 70%);
+}
+
+@media (hover: hover) {
+  .logoIcon:hover {
+    transform: scale(1.08) rotate(3deg);
+    filter: 
+      drop-shadow(0 8px 32px rgba(44, 26, 5, 0.5))
+      drop-shadow(0 0 30px rgba(212, 168, 48, 0.2));
+    background: radial-gradient(circle, rgba(212, 168, 48, 0.15) 0%, transparent 70%);
+  }
+}
+
+.schoolName {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 12px rgba(44, 26, 5, 0.5);
+  background: linear-gradient(135deg, #fff 0%, rgba(240, 208, 128, 0.9) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.schoolName::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 48, 0.6), transparent);
+  border-radius: 1px;
+}
+
+.schoolSub {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(240, 208, 128, 0.85);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 3px;
+  text-shadow: 0 1px 4px rgba(44, 26, 5, 0.3);
+}
+
+.headerDivider {
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(212, 168, 48, 0.4) 20%,
+    rgba(212, 168, 48, 0.6) 50%,
+    rgba(212, 168, 48, 0.4) 80%,
+    transparent 100%);
+  margin: 18px 0;
+  position: relative;
+  border-radius: 1px;
+}
+
+.headerDivider::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.2) 80%,
+    transparent 100%);
+  border-radius: 1px;
+}
+
+.studentBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.1) 30%,
+    rgba(255, 255, 255, 0.05) 70%,
+    rgba(212, 168, 48, 0.1) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 6px 24px rgba(44, 26, 5, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.studentBadge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(212, 168, 48, 0.15) 0%,
+    transparent 40%,
+    rgba(240, 208, 128, 0.08) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 50px;
+}
+
+@media (hover: hover) {
+  .studentBadge:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+      0 8px 32px rgba(44, 26, 5, 0.4),
+      inset 0 2px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    border-color: rgba(212, 168, 48, 0.4);
+  }
+
+  .studentBadge:hover::before {
+    opacity: 1;
+  }
+}
+
+.studentName {
+  font-weight: 700;
+  color: rgba(240, 208, 128, 0.95);
+  text-shadow: 0 1px 4px rgba(44, 26, 5, 0.3);
+  position: relative;
+}
+
+.studentName::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 168, 48, 0.6), transparent);
+  border-radius: 0.5px;
+}
+
+.noProfile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg,
+    rgba(155, 44, 44, 0.2) 0%,
+    rgba(155, 44, 44, 0.12) 50%,
+    rgba(212, 168, 48, 0.1) 100%);
+  border: 2px solid rgba(155, 44, 44, 0.3);
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: rgba(255, 193, 193, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 4px 16px rgba(155, 44, 44, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  animation: gentlePulse 3s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.noProfile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.1) 49%, rgba(255, 255, 255, 0.1) 51%, transparent 52%);
+  background-size: 20px 20px;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 24px 20px 20px;
+    border-radius: 24px;
+    margin-bottom: 20px;
+  }
+
+  .progressSection {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .leftSection {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .rightSection {
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .todayProgress {
+    max-width: 100%;
+  }
+
+  .studentBadge {
+    padding: 8px 16px;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .compactToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'Tajawal', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    margin: 0 auto 10px;
+  }
+
+  .bismillah {
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .logoIcon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .schoolName {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+  }
+
+  .schoolSub {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .headerDivider {
+    margin: 16px 0;
+  }
+
+  .studentBadge {
+    padding: 8px 16px;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .noProfile {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .decorRing {
+    width: 180px;
+    height: 180px;
+    top: -50px;
+    right: -30px;
+  }
+
+  .collapsed {
+    padding: 16px 16px 14px;
+  }
+
+  .collapsed .bismillah {
+    display: none;
+  }
+
+  .collapsed .headerDivider {
+    display: none;
+  }
+
+  .collapsed .logoWrap {
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .collapsed .logoIcon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .collapsed .schoolName {
+    font-size: 22px;
+  }
+
+  .collapsed .schoolSub {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .collapsed .dateDisplay {
+    display: none;
+  }
+
+  .collapsed .progressSection {
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .collapsed .leftSection {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .collapsed .rightSection {
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .collapsed .todayProgress {
+    max-width: 200px;
+    padding: 8px 12px;
+  }
+
+  .collapsed .progressLabel {
+    font-size: 11px;
+  }
+
+  .collapsed .streakCounter {
+    padding: 6px 12px;
+  }
+
+  .collapsed .streakText {
+    font-size: 11px;
+  }
+
+  .collapsed .studentBadge,
+  .collapsed .noProfile {
+    margin-top: 8px;
+  }
+}

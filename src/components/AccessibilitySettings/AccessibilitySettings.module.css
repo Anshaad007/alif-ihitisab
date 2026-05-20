@@ -1,0 +1,208 @@
+/* =========================================
+   AccessibilitySettings.module.css
+   ========================================= */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.settingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.groupLabel {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--brown-800);
+  margin-bottom: 0.5rem;
+}
+
+/* Language Selection */
+.languageOptions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.languageButton {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--cream-300);
+  background: var(--cream-50);
+  color: var(--brown-700);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.languageButton:hover {
+  border-color: var(--sand-400);
+  background: var(--cream-100);
+}
+
+.languageButton.active,
+.languageButton[aria-pressed="true"] {
+  border-color: var(--gold-400);
+  background: var(--gold-300);
+  color: var(--brown-900);
+  box-shadow: 0 0 0 3px rgba(212, 168, 48, 0.2);
+}
+
+/* Font Size Selection */
+.fontSizeOptions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.fontSizeButton {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--cream-300);
+  background: var(--cream-50);
+  color: var(--brown-700);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.fontSizeButton:hover {
+  border-color: var(--sand-400);
+  background: var(--cream-100);
+}
+
+.fontSizeButton.active,
+.fontSizeButton[aria-pressed="true"] {
+  border-color: var(--gold-400);
+  background: var(--gold-300);
+  color: var(--brown-900);
+  box-shadow: 0 0 0 3px rgba(212, 168, 48, 0.2);
+}
+
+/* Toggle Rows */
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--cream-100);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cream-200);
+}
+
+.toggleInfo {
+  flex: 1;
+}
+
+.toggleLabel {
+  display: block;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--brown-800);
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+}
+
+.toggleDescription {
+  font-size: var(--font-size-sm);
+  color: var(--brown-600);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Keyboard Shortcuts */
+.shortcutsInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.shortcutsDescription {
+  font-size: var(--font-size-sm);
+  color: var(--brown-600);
+  margin: 0;
+}
+
+/* Hint */
+.hint {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--sage-300), var(--sage-400));
+  border-radius: var(--radius-md);
+  border: 1px solid var(--forest-500);
+}
+
+.hintText {
+  font-size: var(--font-size-sm);
+  color: var(--forest-700);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* High contrast adjustments */
+.high-contrast .languageButton {
+  border-width: 3px;
+}
+
+.high-contrast .languageButton.active {
+  border-color: var(--gold-500);
+  background: var(--gold-500);
+  color: #000000;
+}
+
+.high-contrast .fontSizeButton {
+  border-width: 3px;
+}
+
+.high-contrast .fontSizeButton.active {
+  border-color: var(--gold-500);
+  background: var(--gold-500);
+  color: #000000;
+}
+
+.high-contrast .toggleRow {
+  border: 2px solid var(--gold-500);
+}
+
+.high-contrast .hint {
+  border: 2px solid var(--gold-500);
+  background: var(--gold-500);
+  color: #000000;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .settings {
+    gap: 1.5rem;
+  }
+
+  .languageOptions {
+    flex-direction: column;
+  }
+
+  .languageButton {
+    min-width: auto;
+  }
+
+  .fontSizeOptions {
+    justify-content: center;
+  }
+
+  .toggleRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .shortcutsInfo {
+    align-items: stretch;
+  }
+}

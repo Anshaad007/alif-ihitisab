@@ -1,0 +1,284 @@
+/* Compact CalendarTab.module.css with enhanced effects */
+
+.legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brown-700);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.2s ease;
+}
+
+.legendItem:hover {
+  transform: scale(1.05);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: sparkle 3s ease-in-out infinite;
+}
+.dotGreen {
+  background: #3a6e48;
+}
+.dotYellow {
+  background: #b88a18;
+}
+.dotRed {
+  background: #9b2c2c;
+}
+.dotGray {
+  background: #c8a47a;
+}
+
+/* Compact Calendar Grid */
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-width: min(520px, 100%);
+  margin: 0 auto;
+  animation: fadeIn 0.6s ease-out 0.2s both;
+}
+
+.calHeader {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--tan-500);
+  padding: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calCell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 420px) {
+  .calGrid {
+    gap: 3px;
+  }
+
+  .calHeader {
+    font-size: 8px;
+    padding: 2px;
+  }
+
+  .cellDay {
+    font-size: 10px;
+  }
+
+  .cellPct {
+    font-size: 7px;
+  }
+}
+
+@media (min-width: 900px) {
+  .calGrid {
+    max-width: 600px;
+    gap: 6px;
+  }
+
+  .calHeader {
+    font-size: 10px;
+  }
+
+  .cellDay {
+    font-size: 12px;
+  }
+}
+
+.calCell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.calCell:hover {
+  transform: scale(1.08) rotate(1deg);
+  box-shadow: 0 4px 12px rgba(44, 26, 5, 0.15);
+}
+
+.calCell:hover::before {
+  opacity: 1;
+}
+
+.calCell:active {
+  transform: scale(0.95);
+}
+
+.cellDay {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 1;
+  position: relative;
+}
+.cellPct {
+  font-size: 8px;
+  font-weight: 600;
+  margin-top: 1px;
+  opacity: 0.8;
+  z-index: 1;
+  position: relative;
+}
+
+.cellGreen {
+  background: linear-gradient(135deg, #e0f7e9, #d4e8d0);
+  color: #1a5c2a;
+  border-color: #7aab6e;
+}
+.cellGreen:hover {
+  background: linear-gradient(135deg, #d4e8d0, #a8c5a0);
+}
+
+.cellYellow {
+  background: linear-gradient(135deg, #fef8e0, #f5e6a3);
+  color: #7d4e00;
+  border-color: #d4a830;
+}
+.cellYellow:hover {
+  background: linear-gradient(135deg, #f5e6a3, #f0d080);
+}
+
+.cellRed {
+  background: linear-gradient(135deg, #fdeaea, #f7d4d4);
+  color: #7b1919;
+  border-color: #d47a7a;
+}
+.cellRed:hover {
+  background: linear-gradient(135deg, #f7d4d4, #f0b8b8);
+}
+
+.cellGray {
+  background: linear-gradient(135deg, var(--cream-100), var(--cream-200));
+  color: var(--sand-400);
+  border-color: var(--cream-300);
+}
+.cellGray:hover {
+  background: linear-gradient(135deg, var(--cream-200), var(--cream-300));
+}
+
+/* Compact Week Overview with enhanced effects */
+.weekTable {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  animation: slideInLeft 0.5s ease-out 0.4s both;
+}
+
+.weekRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), var(--cream-50));
+  border-radius: 8px;
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.weekRow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212, 168, 48, 0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.weekRow:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(44, 26, 5, 0.1);
+}
+
+.weekRow:hover::before {
+  opacity: 1;
+}
+
+.weekLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brown-700);
+  min-width: 45px;
+  text-align: center;
+}
+
+.weekBar {
+  flex: 1;
+  height: 8px;
+  background: linear-gradient(135deg, var(--cream-200), var(--cream-300));
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(44, 26, 5, 0.1);
+}
+
+.weekFill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.weekFill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+.fillGreen {
+  background: linear-gradient(90deg, #2c5436, #4d8b5c, #3a6e48);
+}
+.fillYellow {
+  background: linear-gradient(90deg, #8a6200, #d4a830, #b88a18);
+}
+.fillRed {
+  background: linear-gradient(90deg, #7b1919, #9b2c2c, #8b2c2c);
+}
+
+.weekPct {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brown-700);
+  min-width: 32px;
+  text-align: right;
+  transition: color 0.3s ease;
+}
+
+.weekRow:hover .weekPct {
+  color: var(--gold-500);
+  animation: glow 1.5s ease-in-out;
+}

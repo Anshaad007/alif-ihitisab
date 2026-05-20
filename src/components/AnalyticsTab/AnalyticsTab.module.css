@@ -1,0 +1,208 @@
+/* AnalyticsTab.module.css */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 500px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.statCard {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), #fff);
+  border: 1px solid rgba(176, 128, 80, 0.14);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(48, 26, 5, 0.07);
+  transition:
+    transform 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .statCard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(176, 128, 80, 0.22);
+    box-shadow: 0 16px 40px rgba(48, 26, 5, 0.11);
+  }
+}
+
+.statCard:active {
+  transform: translateY(0);
+  box-shadow: 0 10px 26px rgba(48, 26, 5, 0.08);
+}
+
+.statVal {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--brown-800);
+  line-height: 1;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statLbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tan-500);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* Streaks */
+.streakRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.streakCard {
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.streakCardDark {
+  background: linear-gradient(135deg, #2c1a05, #4e2f0e);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(44, 26, 5, 0.3);
+}
+
+.streakCardGold {
+  background: linear-gradient(135deg, #5c3d00, #8a6200);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(92, 61, 0, 0.3);
+}
+
+.streakFire {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.streakNum {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(240, 208, 128, 0.95);
+  font-family: 'Amiri', serif;
+}
+
+.streakLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4px;
+}
+
+.streakSub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+}
+
+/* Charts */
+.chartWrap {
+  width: 100%;
+  height: 220px;
+  position: relative;
+}
+
+.chartPie {
+  width: 100%;
+  height: 180px;
+  position: relative;
+}
+
+.chartRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .chartRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .statVal {
+    font-size: 22px;
+  }
+
+  .streakCard {
+    padding: 16px;
+  }
+
+  .streakNum {
+    font-size: 40px;
+  }
+
+  .chartWrap {
+    height: 180px;
+  }
+
+  .chartPie {
+    height: 160px;
+  }
+}
+
+@media (min-width: 900px) {
+  .chartWrap {
+    height: 280px;
+  }
+
+  .chartPie {
+    height: 220px;
+  }
+}
+
+/* Insights */
+.insightList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.insight {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  background: var(--cream-50);
+  border-radius: 10px;
+  border: 1px solid var(--cream-200);
+}
+
+.insightIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.insightLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tan-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.insightVal {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown-800);
+  line-height: 1.3;
+}

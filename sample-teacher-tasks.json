@@ -1,0 +1,42 @@
+{
+  "teacherName": "Ustadh Ahmed",
+  "class": "Grade 4 Boys",
+  "description": "Ramadan Special Tasks 2026",
+  "tasks": [
+    {
+      "id": 15,
+      "text": "Did you attend Taraweeh prayers at the mosque?",
+      "category": "salah",
+      "icon": "🕌",
+      "translationKey": "taraweehMosque"
+    },
+    {
+      "id": 16,
+      "text": "Did you give charity (sadaqa) today?",
+      "category": "akhlaq",
+      "icon": "💝",
+      "translationKey": "dailySadaqa"
+    },
+    {
+      "id": 17,
+      "text": "Did you memorize the new Quran verse assigned today?",
+      "category": "quran",
+      "icon": "🧠",
+      "translationKey": "memorizeVerse"
+    },
+    {
+      "id": 18,
+      "text": "Did you control your anger when provoked?",
+      "category": "character",
+      "icon": "😌",
+      "translationKey": "controlAnger"
+    },
+    {
+      "id": 19,
+      "text": "Did you help your mother with iftar preparation?",
+      "category": "akhlaq",
+      "icon": "🍽️",
+      "translationKey": "helpIftar"
+    }
+  ]
+}
